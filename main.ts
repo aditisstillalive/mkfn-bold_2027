@@ -18,7 +18,10 @@
 //   3. "By end-2027 an AI lab buys a Bitcoin miner outright for its power contracts."        (no BTC number)
 //   4. "2027: AI data centers outbid miners for power, hashrate ends 25% below its 2026 peak, BTC still closes above $100,000."
 //   5. "AI eats Bitcoin's power: hashrate ends 2027 25% below its 2026 peak."                (no price)
-// Pass 1 picks #4: two hard numbers, one named date, a mechanism, and the counter-intuitive turn.
+// Pass 1 picked #4: two hard numbers, one named date, a mechanism, and the counter-intuitive turn.
+// Pass 2, after re-reading criterion 4 ("every unnecessary word costs"): #4 said "2027" twice and
+// spent words on "data centers outbid miners for power". "Miners are AI landlords" carries the same
+// mechanism as one image, and "By 31 Dec 2027" pins the check to a single date.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,8 +30,8 @@ const MAX_CHARS = 180;
 
 function composeLine(): string {
   return (
-    "2027: AI data centers outbid miners for power, Bitcoin hashrate ends the year 25% below " +
-    "its 2026 peak, and BTC still closes 2027 above $100,000."
+    "By 31 Dec 2027, Bitcoin miners are AI landlords: hashrate sits 25% below its 2026 peak, " +
+    "yet BTC closes the year above $100,000."
   );
 }
 
