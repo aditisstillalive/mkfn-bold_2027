@@ -30,14 +30,17 @@ const MAX_CHARS = 180;
 
 function composeLine(): string {
   return (
-    "By 31 Dec 2027, Bitcoin miners are AI landlords: hashrate sits 25% below its 2026 peak, " +
-    "yet BTC closes the year above $100,000."
+    // Review (agy): "hashrate" alone is ambiguous day to day; the 30-day average is what public
+    // charts report, and "≥25%" makes the threshold exact. The gate is UTF-8, so "≥" is allowed.
+    "By 31 Dec 2027, Bitcoin miners are AI landlords: 30-day hashrate sits ≥25% below its 2026 " +
+    "peak, yet BTC closes the year above $100,000."
   );
 }
 
 /** The gate: UTF-8 text of 1 to 180 characters, not only white space. */
 function checkGate(line: string): void {
   const chars = [...line].length;
+  if (/[\r\n]/.test(line)) throw new Error("entry must be a single line");
   if (line.trim().length === 0 || chars > MAX_CHARS) {
     throw new Error(`entry fails the gate: ${chars} characters`);
   }
